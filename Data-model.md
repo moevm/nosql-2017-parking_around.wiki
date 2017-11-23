@@ -79,16 +79,20 @@ CREATE (
 
 2) Создание отношений между вершинами:
 
-MATCH ("node1-label-name":"node1-name>),(<node2-label-name>:<node2-name>)
+MATCH ("node1-label-name":"node1-name"),("node2-label-name":"node2-name")
 CREATE  
-	(<node1-label-name>)-[<relationship-label-name>:<relationship-name>
-	{<define-properties-list>}]->(<node2-label-name>)
+	("node1-label-name")-["relationship-label-name":"relationship-name"
+	{"define-properties-list"}]->("node2-label-name")
 RETURN <relationship-label-name>
 
 3) Поиск расстояния между вершинами:
 
 MATCH (p:Node), (p1:Node) WHERE ID(p) = {id} AND ID(p1) = {id1}
 RETURN distance(point({ longitude: p.longitude, latitude: p.latitude, crs: 'WGS-84' }), point({ longitude: p1.longitude, latitude: p1.latitude, crs:'WGS-84' }))
+
+4) Удаление отношения:
+
+MATCH (n:Node)-[r:EXIST_ROADS_TO]->(n1:Node) WHERE ID(n)={idFrom} AND ID(n1)={idTo} DELETE r
 
 
 Любое действие в нереляционной базе данных требуют одного запроса из единственной коллекции.
