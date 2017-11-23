@@ -69,17 +69,17 @@ Neo4J:
 1) Создание вершин
 
 CREATE (
-   <node-name>:<label-name>
+   "node-name":"label-name"
    { 	
-      <Property1-name>:<Property1-Value>
+      "Property1-name":"Property1-Value"
       ........
-      <Propertyn-name>:<Propertyn-Value>
+      "Property_n-name":"Propertyn-Value"
    }
 )
 
 2) Создание отношений между вершинами:
 
-MATCH (<node1-label-name>:<node1-name>),(<node2-label-name>:<node2-name>)
+MATCH ("node1-label-name":"node1-name>),(<node2-label-name>:<node2-name>)
 CREATE  
 	(<node1-label-name>)-[<relationship-label-name>:<relationship-name>
 	{<define-properties-list>}]->(<node2-label-name>)
