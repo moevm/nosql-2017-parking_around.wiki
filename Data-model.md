@@ -52,7 +52,7 @@
 Запросы в реляционной БД на порядок сложнее: используется большое количество join-ов и в получении результата задействованы 2 таблицы.
 
 Получение координат для отрезков: 
-
+SQL:
 1) Найти координаты стартовой вершины
 
 SELECT Vertex.coordinate_x, Vertex.coordinate_y
@@ -64,6 +64,32 @@ INNER JOIN Vertex ON Edge.start_vertex = Vertex.id;
 SELECT Vertex.coordinate_x, Vertex.coordinate_y
 FROM Edge
 INNER JOIN Vertex ON Edge.end_vertex = Vertex.id;
+
+Neo4J:
+1) Создание вершин
+
+CREATE (
+   <node-name>:<label-name>
+   { 	
+      <Property1-name>:<Property1-Value>
+      ........
+      <Propertyn-name>:<Propertyn-Value>
+   }
+)
+
+2) Создание отношений между вершинами:
+
+MATCH (<node1-label-name>:<node1-name>),(<node2-label-name>:<node2-name>)
+CREATE  
+	(<node1-label-name>)-[<relationship-label-name>:<relationship-name>
+	{<define-properties-list>}]->(<node2-label-name>)
+RETURN <relationship-label-name>
+
+3) Поиск расстояния между вершинами:
+
+MATCH (p:Node), (p1:Node) WHERE ID(p) = {id} AND ID(p1) = {id1}
+RETURN distance(point({ longitude: p.longitude, latitude: p.latitude, crs: 'WGS-84' }), point({ longitude: p1.longitude, latitude: p1.latitude, crs:'WGS-84' }))
+
 
 Любое действие в нереляционной базе данных требуют одного запроса из единственной коллекции.
 
